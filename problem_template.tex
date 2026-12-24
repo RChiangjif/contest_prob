@@ -1,0 +1,54 @@
+% ===== 題目模板：把 {{...}} 換成實際內容，X 換成題號（A、B、C...）=====
+\rhead{\begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north east,inner sep=0pt, shift={(-2,-1.4)}] at (current page.north east)
+                   {\includegraphics[width=5.5cm]{images/NCKU_CSIE.png}};
+     \end{tikzpicture}}
+
+\ProblemTitle{X. {{Problem Title}}}
+
+\ProblemStatement
+
+{{Background story.}}
+
+{{Rules and definitions. Introduce every variable used below, e.g. $n$ and $a_i$.}}
+
+{{Key restrictions that must not be missed.}}
+
+{{The question, e.g. What is the largest $k$ such that ...?}}
+
+\ProblemInput
+
+The first line contains {{a positive integer $n$, the number of ...}}.
+
+The second line contains {{$n$ integers $a_1, a_2, \ldots, a_n$ separated by spaces, where $a_i$ is ...}}.
+
+% 輸入值有幾種情況要分開說明時才用這段，用不到就整段刪掉
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item {{$a_i = 0$: ...}};
+  \item {{$a_i = 1$: ...}}.
+\end{itemize}
+
+\ProblemOutput
+
+Print {{one integer $k$, the ...}}. {{Print $0$ if ...}}
+
+\ProblemConstraints
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item {{$1 \le n \le 2000$}}
+  \item {{$0 \le a_i \le 10^9$ for all $1 \le i \le n$}}
+\end{itemize}
+
+\ProblemSampleTitle
+
+\ProblemSample{pX/1.in}{pX/1.out}
+
+\noindent\textbf{【Sample 1】}\\
+{{Explanation of sample 1.}}
+
+\ProblemSample{pX/2.in}{pX/2.out}
+
+\noindent\textbf{【Sample 2】}\\
+{{Explanation of sample 2.}}
+
+% 範例要再多就複製上面四行，把 2 改成 3、4...

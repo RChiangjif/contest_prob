@@ -1,0 +1,73 @@
+\rhead{\begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north east,inner sep=0pt, shift={(-2,-1.4)}] at (current page.north east)
+                   {\includegraphics[width=5.5cm]{images/NCKU_CSIE.png}};
+     \end{tikzpicture}}
+
+\ProblemTitle{D. Hardworking Daniel}
+
+\ProblemStatement
+
+After staying up all night to study, Daniel scored a spectacular 0 on his Data
+Structures programming exam. So he has made up his mind to study seriously,
+and the first step is to fix his terrible sleep schedule.
+
+Daniel's schedule is an array $a$ of length $n$ made of $0$s and $1$s, where
+$0$ means that Daniel is asleep and $1$ means that he is awake.
+
+Daniel will perform exactly $k$ operations. In each operation, he chooses two
+positions $l$ and $r$ ($1 \le l \le r \le n$) and reverses the elements from
+position $l$ to position $r$. The new schedule $a'$ has
+$a'_l = a_r, a'_{l+1} = a_{r-1}, \ldots, a'_r = a_l$, and the elements outside
+this range do not move. If $l = r$, the schedule stays the same. For example,
+reversing positions $2$ to $5$ of \texttt{000111} gives \texttt{011001}.
+
+A segment is a maximal run of consecutive $0$s or consecutive $1$s. For
+example, \texttt{0011100} splits into \texttt{00}, \texttt{111} and
+\texttt{00}, so it has $3$ segments.
+
+What is the minimum number of segments Daniel's schedule can have after
+exactly $k$ operations?
+
+\ProblemInput
+
+The first line contains two integers $n$ and $k$, the length of the schedule
+and the number of operations.
+
+The second line contains a string $S$ of length $n$ made of \texttt{0} and
+\texttt{1}, with no spaces between the characters. The $i$-th character of $S$
+is $a_i$.
+
+\ProblemOutput
+
+Print one integer $m$, the minimum number of segments after exactly $k$
+operations.
+
+\ProblemConstraints
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $1 \le n < 10^3$
+  \item $0 \le k \le 10^2$
+  \item $S$ is a string of length $n$ consisting only of \texttt{0} and \texttt{1}.
+\end{itemize}
+
+\ProblemSampleTitle
+
+\ProblemSample{pD/1.in}{pD/1.out}
+
+\noindent\textbf{【Sample 1】}\\
+Reversing positions $2$ to $3$ turns \texttt{01010101} into
+\texttt{00110101}, which has $6$ segments: \texttt{00}, \texttt{11},
+\texttt{0}, \texttt{1}, \texttt{0} and \texttt{1}.
+
+\ProblemSample{pD/2.in}{pD/2.out}
+
+\noindent\textbf{【Sample 2】}\\
+Reversing positions $2$ to $6$ turns \texttt{010100} into \texttt{000101}, and
+then reversing positions $4$ to $5$ gives \texttt{000011}, which has $2$
+segments: \texttt{0000} and \texttt{11}.
+
+\ProblemSample{pD/3.in}{pD/3.out}
+
+\noindent\textbf{【Sample 3】}\\
+Since $k = 0$, the schedule does not change. \texttt{0011100} has $3$
+segments: \texttt{00}, \texttt{111} and \texttt{00}.

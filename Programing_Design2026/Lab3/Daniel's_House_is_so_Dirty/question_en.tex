@@ -1,0 +1,71 @@
+\rhead{\begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north east,inner sep=0pt, shift={(-2,-1.4)}] at (current page.north east)
+                   {\includegraphics[width=5.5cm]{images/NCKU_CSIE.png}};
+     \end{tikzpicture}}
+
+\ProblemTitle{C. Daniel's Messy Home}
+
+\ProblemStatement
+
+Daniel's home always has a lot of trash lying around, and today he has decided
+to clean it up.
+
+His home is an $r \times c$ grid. Each cell is either empty or holds one piece
+of trash of height $1$ or $2$. Daniel can stack any two pieces of trash of
+heights $a$ and $b$ into a new piece of height $a + b$.
+
+The garbage truck comes in the morning, and Daniel can never get out of bed in
+time. So he decides to pile the trash up and disguise it as Christmas trees.
+He wants one tree of each height $1, 2, 3, \ldots$, without skipping any
+height. All the trees must stand side by side at the same time, so each piece
+of trash can be used in at most one tree, and a finished tree cannot be used to
+build a taller one.
+
+What is the tallest tree Daniel can make?
+
+\ProblemInput
+
+The first line contains two positive integers $r$ and $c$, the number of rows
+and columns.
+
+Each of the next $r$ lines contains $c$ integers separated by spaces. The
+$j$-th integer on the $i$-th of these lines, $a_{i,j}$, describes the cell in
+row $i$ and column $j$:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $a_{i,j} = 0$: the cell is empty;
+  \item $a_{i,j} = 1$: the cell holds trash of height $1$;
+  \item $a_{i,j} = 2$: the cell holds trash of height $2$.
+\end{itemize}
+
+\ProblemOutput
+
+Print one integer $k$: Daniel can make trees of heights $1$ to $k$, but not all
+of $1$ to $k + 1$. Print $0$ if he cannot even make a tree of height $1$.
+
+\ProblemConstraints
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $r, c \ge 1$ and $1 \le r \times c < 10^5$
+  \item $a_{i,j} \in \{0, 1, 2\}$
+\end{itemize}
+
+\ProblemSampleTitle
+
+\ProblemSample{pC/1.in}{pC/1.out}
+
+\noindent\textbf{【Sample 1】}\\
+Trees of heights $1, 2, 3, 4$ can be made from $1$, $2$, $1+2$ and $2+2$. One
+piece of height $2$ is left unused.
+
+\ProblemSample{pC/2.in}{pC/2.out}
+
+\noindent\textbf{【Sample 2】}\\
+One piece of height $1$ and one of height $2$ make the trees of heights $1$ and
+$2$. There are not enough pieces of height $1$ to make the third tree.
+
+\ProblemSample{pC/3.in}{pC/3.out}
+
+\noindent\textbf{【Sample 3】}\\
+There is no trash of height $1$, so not even the tree of height $1$ can be
+made.
