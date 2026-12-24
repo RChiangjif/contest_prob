@@ -1,2 +1,2 @@
-# DOMjudge 匯入用的 zip（裡面有隱藏測資）
 *.zip
+.DS_Store
